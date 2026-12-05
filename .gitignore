@@ -1,0 +1,24 @@
+# environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+__MACOSX/
+
+# secrets
+.env
+
+# big data files (the compressed training file IS committed, so the weekly job can run on GitHub)
+data/raw/
+data/processed/*
+!data/processed/prices_clean.csv.gz
+data/live/daily/
+
+# job leftovers
+models_v3_candidate/
+models_backup/
+.pytest_cache/
+
+# scratch
+tree.txt
