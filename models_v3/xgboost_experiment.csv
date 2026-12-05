@@ -1,0 +1,10 @@
+fold,model,roc_auc,pr_auc,precision_top10,lift_top10
+F1: 2016 H1,Random forest,0.8834,0.6126,0.6835,4.17
+F1: 2016 H1,XGBoost,0.8643,0.5981,0.6646,4.06
+F1: 2016 H1,Blend: forest + XGBoost,0.8772,0.6123,0.6899,4.21
+F2: 2016 H2,Random forest,0.8552,0.5659,0.6218,4.56
+F2: 2016 H2,XGBoost,0.8414,0.5052,0.5855,4.3
+F2: 2016 H2,Blend: forest + XGBoost,0.8519,0.5436,0.6269,4.6
+F3: 2017,Random forest,0.7424,0.3688,0.4199,4.18
+F3: 2017,XGBoost,0.735,0.3394,0.3963,3.94
+F3: 2017,Blend: forest + XGBoost,0.7434,0.3652,0.4068,4.05
