@@ -1,0 +1,241 @@
+{
+  "rolling_tests_average": {
+    "Random forest (16 features)": {
+      "roc_auc": 0.827,
+      "pr_auc": 0.516,
+      "precision_top10": 0.575,
+      "lift_top10": 4.303,
+      "worst_fold_precision_top10": 0.42
+    },
+    "Blend: forest + boosting (16 features)": {
+      "roc_auc": 0.829,
+      "pr_auc": 0.514,
+      "precision_top10": 0.572,
+      "lift_top10": 4.28,
+      "worst_fold_precision_top10": 0.417
+    },
+    "Gradient boosting (16 features)": {
+      "roc_auc": 0.82,
+      "pr_auc": 0.485,
+      "precision_top10": 0.539,
+      "lift_top10": 4.04,
+      "worst_fold_precision_top10": 0.394
+    },
+    "Logistic regression (16 features)": {
+      "roc_auc": 0.799,
+      "pr_auc": 0.449,
+      "precision_top10": 0.492,
+      "lift_top10": 3.63,
+      "worst_fold_precision_top10": 0.32
+    },
+    "Old: logistic regression (7 features)": {
+      "roc_auc": 0.743,
+      "pr_auc": 0.317,
+      "precision_top10": 0.36,
+      "lift_top10": 2.717,
+      "worst_fold_precision_top10": 0.291
+    },
+    "Old: KNN k=101 (7 features)": {
+      "roc_auc": 0.707,
+      "pr_auc": 0.256,
+      "precision_top10": 0.284,
+      "lift_top10": 2.127,
+      "worst_fold_precision_top10": 0.21
+    }
+  },
+  "rolling_tests_by_fold": [
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Old: logistic regression (7 features)",
+      "roc_auc": 0.7962,
+      "pr_auc": 0.4184,
+      "precision_top10": 0.4304,
+      "lift_top10": 2.63
+    },
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Old: KNN k=101 (7 features)",
+      "roc_auc": 0.7496,
+      "pr_auc": 0.3175,
+      "precision_top10": 0.3354,
+      "lift_top10": 2.05
+    },
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Logistic regression (16 features)",
+      "roc_auc": 0.8657,
+      "pr_auc": 0.5855,
+      "precision_top10": 0.6329,
+      "lift_top10": 3.86
+    },
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Random forest (16 features)",
+      "roc_auc": 0.8834,
+      "pr_auc": 0.6126,
+      "precision_top10": 0.6835,
+      "lift_top10": 4.17
+    },
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Gradient boosting (16 features)",
+      "roc_auc": 0.8726,
+      "pr_auc": 0.5759,
+      "precision_top10": 0.6392,
+      "lift_top10": 3.9
+    },
+    {
+      "fold": "F1: 2016 H1",
+      "model": "Blend: forest + boosting (16 features)",
+      "roc_auc": 0.8837,
+      "pr_auc": 0.6087,
+      "precision_top10": 0.6772,
+      "lift_top10": 4.13
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Old: logistic regression (7 features)",
+      "roc_auc": 0.77,
+      "pr_auc": 0.3361,
+      "precision_top10": 0.3575,
+      "lift_top10": 2.62
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Old: KNN k=101 (7 features)",
+      "roc_auc": 0.725,
+      "pr_auc": 0.2697,
+      "precision_top10": 0.3057,
+      "lift_top10": 2.24
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Logistic regression (16 features)",
+      "roc_auc": 0.8381,
+      "pr_auc": 0.5019,
+      "precision_top10": 0.5233,
+      "lift_top10": 3.84
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Random forest (16 features)",
+      "roc_auc": 0.8552,
+      "pr_auc": 0.5659,
+      "precision_top10": 0.6218,
+      "lift_top10": 4.56
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Gradient boosting (16 features)",
+      "roc_auc": 0.837,
+      "pr_auc": 0.5071,
+      "precision_top10": 0.5855,
+      "lift_top10": 4.3
+    },
+    {
+      "fold": "F2: 2016 H2",
+      "model": "Blend: forest + boosting (16 features)",
+      "roc_auc": 0.8505,
+      "pr_auc": 0.5502,
+      "precision_top10": 0.6218,
+      "lift_top10": 4.56
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Old: logistic regression (7 features)",
+      "roc_auc": 0.6619,
+      "pr_auc": 0.1979,
+      "precision_top10": 0.2913,
+      "lift_top10": 2.9
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Old: KNN k=101 (7 features)",
+      "roc_auc": 0.646,
+      "pr_auc": 0.1823,
+      "precision_top10": 0.21,
+      "lift_top10": 2.09
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Logistic regression (16 features)",
+      "roc_auc": 0.6934,
+      "pr_auc": 0.2592,
+      "precision_top10": 0.3202,
+      "lift_top10": 3.19
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Random forest (16 features)",
+      "roc_auc": 0.7424,
+      "pr_auc": 0.3688,
+      "precision_top10": 0.4199,
+      "lift_top10": 4.18
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Gradient boosting (16 features)",
+      "roc_auc": 0.7515,
+      "pr_auc": 0.3728,
+      "precision_top10": 0.3937,
+      "lift_top10": 3.92
+    },
+    {
+      "fold": "F3: 2017",
+      "model": "Blend: forest + boosting (16 features)",
+      "roc_auc": 0.7517,
+      "pr_auc": 0.3826,
+      "precision_top10": 0.4173,
+      "lift_top10": 4.15
+    }
+  ],
+  "validation_pr_auc": {
+    "lr": 0.5855,
+    "rf": 0.6126,
+    "hgb": 0.5759,
+    "blend": 0.6087
+  },
+  "chosen": "rf",
+  "best_settings": {
+    "lr": {
+      "C": 0.01
+    },
+    "rf": {
+      "max_depth": null,
+      "min_samples_leaf": 100
+    },
+    "hgb": {
+      "max_depth": 5,
+      "max_iter": 150
+    }
+  },
+  "calibration_check_on_F3": {
+    "actual_rate": 0.1005,
+    "avg_before": 0.1501,
+    "avg_after": 0.0888
+  },
+  "cutoff_check_on_F3": {
+    "At risk (>= cut-off)": {
+      "cutoff": 0.2,
+      "flagged_share": 0.138,
+      "precision": 0.341,
+      "recall": 0.47
+    },
+    "Declining or worse": {
+      "cutoff": 0.06,
+      "flagged_share": 0.352,
+      "precision": 0.179,
+      "recall": 0.628
+    }
+  },
+  "final_cutoffs": {
+    "at_risk": 0.23,
+    "declining": 0.13
+  },
+  "status_counts": {
+    "Healthy": 604,
+    "At risk": 96,
+    "Declining": 37
+  },
+  "last_trained": "2026-11-28"
+}
