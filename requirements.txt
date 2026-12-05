@@ -1,0 +1,9 @@
+# Model (exact versions: the .pkl files were saved with scikit-learn 1.9.0)
+numpy==2.4.6
+pandas==3.0.3
+scikit-learn==1.9.0
+joblib==1.5.3
+
+# API
+fastapi>=0.115
+uvicorn>=0.30
