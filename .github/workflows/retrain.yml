@@ -1,0 +1,50 @@
+# Weekly job: refresh live data, retrain from the labelled data, save the new files back to the repository.
+# Needs:  Settings > Secrets and variables > Actions > New secret  named COINGECKO_API_KEY
+#         Settings > Actions > General > Workflow permissions > "Read and write permissions"
+#         data/processed/prices_clean.csv.gz committed (create it with:  python jobs/compress_data.py)
+name: weekly-refresh-and-retrain
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"        # every Monday 03:00 UTC
+  workflow_dispatch:           # also lets you press "Run workflow" by hand (use this for the demo)
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-and-retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"        # the version the models were built with
+          cache: pip
+
+      - run: pip install -r requirements-jobs.txt
+
+      # keep the growing daily history between weekly runs
+      - uses: actions/cache@v4
+        with:
+          path: data/live/daily
+          key: live-daily-${{ github.run_id }}
+          restore-keys: live-daily-
+
+      - name: Refresh live data (about 200 coins)
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: python jobs/refresh_data.py --top 200
+
+      - name: Retrain (replaces models_v3 only if the safety checks pass)
+        run: python jobs/retrain.py --promote --no-backup
+
+      - name: Save results to the repository
+        run: |
+          git config user.name "coin-checkup-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add models_v3 data/live/live_scores.csv
+          git diff --cached --quiet || git commit -m "Weekly refresh and retrain"
+          git push
