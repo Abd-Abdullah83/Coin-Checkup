@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Checkup — spot dying coins before they trap you</title>
+<meta name="description" content="An early-warning check that detects dying and zombie crypto coins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#overview" data-go="overview" aria-label="Coin Checkup home">
+      <span class="brand-mark">CC</span><span class="brand-name">Coin Checkup</span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="Main">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="galaxy">Galaxy</button>
+      <button class="tab" data-tab="lab">Model Lab</button>
+      <button class="tab" data-tab="coroner">Crypto Coroner</button>
+      <span class="tab-underline" id="tab-underline"></span>
+    </nav>
+    <span class="api-dot" id="api-dot" title="Backend status"><i></i><span id="api-text">Connecting…</span></span>
+  </div>
+</header>
+
+<div class="banner" id="wake-banner" hidden>Waking up the server. The first request can take about a minute, thanks for waiting.</div>
+
+<!-- ============ TAB 1: OVERVIEW ============ -->
+<main id="tab-overview" class="view active">
+  <section class="wrap hero">
+    <div class="hero-text">
+      <h1>Some coins don't crash. They simply disappear.</h1>
+      <p class="lead">Coin Checkup reads a coin's trading activity and tells you whether it is healthy, slowly fading, or already dead, so you never get stuck holding something nobody will buy.</p>
+      <div class="btn-row">
+        <button class="pill pill-gold" id="btn-investigate">INVESTIGATE A COIN →</button>
+        <button class="pill pill-dark" id="btn-explore">EXPLORE THE GALAXY</button>
+      </div>
+      <form class="search" id="search-form" autocomplete="off" role="search">
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="Search a coin, e.g. Dogecoin" aria-label="Search for a coin" maxlength="60">
+          <button class="search-go" type="submit">Search</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="live-toggle"><span class="toggle-ui"></span><span>Search live coins on CoinGecko (press Enter, uses a shared quota)</span></label>
+        <div class="results" id="search-results" hidden></div>
+      </form>
+    </div>
+    <div class="hero-coin">
+      <div class="coin-frame" id="hero-coin"><span class="frame-tag">LIVE 3D SPECIMEN</span></div>
+    </div>
+  </section>
+
+  <section class="wrap evidence" id="evidence">
+    <p class="eyebrow dark">THE EVIDENCE</p>
+    <div class="ev-row"><span class="ev-num"><b data-count="93" data-prefix="" data-suffix="%">93%</b></span><span class="ev-label">PEAK VOLUME LOST</span><span class="ev-text">A typical dying coin loses nearly all of its trading before anyone calls it dead.</span></div>
+    <div class="ev-row"><span class="ev-num"><b data-count="81" data-prefix="-" data-suffix="%">-81%</b></span><span class="ev-label">DRAWDOWN TRACE</span><span class="ev-text">The slide is slow enough to miss and steep enough to matter.</span></div>
+    <div class="ev-row"><span class="ev-num"><b data-count="737" data-prefix="" data-suffix="">737</b></span><span class="ev-label">SUBJECTS INDEXED</span><span class="ev-text">Every coin in the dataset has a history we can compare against.</span></div>
+    <h2 class="ev-close">Every coin leaves evidence. Start investigating.</h2>
+  </section>
+
+  <section class="wrap report-zone" id="report-zone" hidden>
+    <div id="scan" class="scan" hidden>
+      <div class="scan-coin" id="scan-coin"></div>
+      <div class="scan-steps" id="scan-steps">
+        <p data-i="0">RETRIEVING HISTORICAL ACTIVITY</p>
+        <p data-i="1">COMPARING VOLUME PATTERNS</p>
+        <p data-i="2">GENERATING HEALTH VERDICT</p>
+      </div>
+    </div>
+    <div id="report" hidden></div>
+    <div id="report-error" class="report-error" hidden></div>
+  </section>
+</main>
+
+<!-- ============ TAB 2: GALAXY ============ -->
+<main id="tab-galaxy" class="view">
+  <div class="galaxy">
+    <div class="g-neb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="galaxy-canvas" class="galaxy-canvas"></div>
+    <div class="g-title" aria-hidden="true"><h2>Coin<br>Galaxy.</h2><p>Every coin mapped by activity and risk. Bigger points carry a higher risk score.</p></div>
+    <div class="g-tip" id="g-tip" hidden></div>
+    <aside class="g-panel">
+      <p class="eyebrow">COIN GALAXY</p>
+      <div class="g-filters" id="g-filters">
+        <button class="gf active" data-f="ALL">ALL <span></span></button>
+        <button class="gf" data-f="Healthy">HEALTHY <span></span></button>
+        <button class="gf" data-f="Declining">DECLINING <span></span></button>
+        <button class="gf" data-f="At risk">AT RISK <span></span></button>
+      </div>
+      <input id="g-search" type="search" placeholder="Find a coin in the galaxy" aria-label="Find a coin in the galaxy" maxlength="60">
+      <div class="g-matches" id="g-matches"></div>
+      <p class="g-hint">Drag to rotate, scroll to zoom, click a point to select it.</p>
+    </aside>
+    <aside class="g-card" id="g-card" hidden></aside>
+    <div class="g-loading" id="g-loading">Loading the galaxy…</div>
+  </div>
+</main>
+
+<!-- ============ TAB 3: MODEL LAB ============ -->
+<main id="tab-lab" class="view">
+  <section class="wrap lab">
+    <p class="eyebrow dark">MODEL LAB</p>
+    <h2 class="section-title">Inside the prediction engine.</h2>
+    <div id="lab-body"><p class="muted">Loading model details…</p></div>
+  </section>
+</main>
+
+<!-- ============ TAB 4: CRYPTO CORONER ============ -->
+<main id="tab-coroner" class="view">
+  <section class="wrap coroner">
+    <aside class="case-card" id="case-card"></aside>
+    <div class="chat">
+      <div class="chat-head"><b>Crypto Coroner</b><span>Ask about zombie coins, liquidity, or the current case.</span></div>
+      <div class="chat-log" id="chat-log" aria-live="polite"></div>
+      <div class="chips-row" id="chat-suggestions"></div>
+      <form class="chat-input" id="chat-form" autocomplete="off">
+        <input id="chat-text" type="text" placeholder="Ask the Coroner…" aria-label="Message" maxlength="500">
+        <button type="submit" class="pill pill-gold" id="chat-send">SEND</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-inner">
+    <span><b>Coin Checkup</b> · Early-warning for dying crypto coins</span>
+    <span>Activity patterns only. Not investment advice.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
