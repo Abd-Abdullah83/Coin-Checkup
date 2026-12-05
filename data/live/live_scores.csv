@@ -1,0 +1,21 @@
+id,name,rank,status,risk_score,zombie_probability,death_pattern,data_as_of,days_stored,top_reason
+bitcoin,Bitcoin (BTC),1,Healthy,8,0.025,,2026-11-28,365,Volume is 61.2% of its peak
+ethereum,Ethereum (ETH),2,Healthy,9,0.026,,2026-11-28,365,Volume is 42.3% of its peak
+tether,Tether (USDT),3,Healthy,34,0.041,,2026-11-28,365,Volume is 58.2% of its peak
+binancecoin,BNB (BNB),4,Healthy,1,0.017,,2026-11-28,365,Volume is 48.2% of its peak
+usd-coin,USDC (USDC),5,Healthy,37,0.043,,2026-11-28,365,Volume is 79.8% of its peak
+ripple,XRP (XRP),6,Healthy,2,0.017,,2026-11-28,365,Volume is 52.3% of its peak
+solana,Solana (SOL),7,Healthy,4,0.02,,2026-11-28,365,Volume is 60.4% of its peak
+figure-heloc,Figure Heloc (FIGR_HELOC),8,Healthy,0,0.01,,2026-11-28,332,Volume is 53.8% of its peak
+tron,TRON (TRX),9,Healthy,3,0.02,,2026-11-28,365,Volume is 47.5% of its peak
+hyperliquid,Hyperliquid (HYPE),10,Healthy,3,0.02,,2026-11-28,365,Volume is 99.9% of its peak
+zcash,Zcash (ZEC),11,Healthy,10,0.026,,2026-11-28,365,Volume is 66.4% of its peak
+dogecoin,Dogecoin (DOGE),12,Healthy,13,0.028,,2026-11-28,365,Volume is 34.9% of its peak
+leo-token,LEO Token (LEO),13,Healthy,9,0.026,,2026-11-28,365,Volume is 31.6% of its peak
+monero,Monero (XMR),14,Healthy,3,0.02,,2026-11-28,365,Volume is 88.5% of its peak
+whitebit,WhiteBIT Coin (WBT),15,Healthy,3,0.019,,2026-11-28,365,Volume is 100.0% of its peak
+chainlink,Chainlink (LINK),16,Healthy,8,0.025,,2026-11-28,365,Volume is 47.5% of its peak
+usds,USDS (USDS),17,Healthy,6,0.023,,2026-11-28,365,Volume is 100.0% of its peak
+cardano,Cardano (ADA),18,Healthy,5,0.021,,2026-11-28,365,Volume is 35.9% of its peak
+ethena-usde,Ethena USDe (USDE),19,Healthy,0,0.01,,2026-11-28,365,Volume is 28.8% of its peak
+stellar,Stellar (XLM),20,Healthy,2,0.018,,2026-11-28,365,Volume is 28.8% of its peak
