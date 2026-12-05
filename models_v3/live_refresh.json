@@ -1,0 +1,10 @@
+{
+  "refreshed_at": "2026-11-28T19:38:35+00:00",
+  "coins_requested": 20,
+  "coins_scored": 20,
+  "coins_skipped": 0,
+  "status_counts": {
+    "Healthy": 20
+  },
+  "skipped_examples": []
+}
