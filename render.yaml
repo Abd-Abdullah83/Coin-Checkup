@@ -1,0 +1,15 @@
+# Render "Blueprint": New + > Blueprint > pick your GitHub repo. Free plan sleeps after ~15 minutes without visitors
+# (the first request after that takes about a minute: wake it before a demo).
+services:
+  - type: web
+    name: coin-checkup
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false            # you type it in the Render dashboard; it is never stored in the repo
+      - key: ALLOWED_ORIGINS
+        value: "*"             # replace with your frontend address if it is hosted separately
+      - key: LIVE_LIMIT_PER_MIN_PER_IP
+        value: "10"
