@@ -1,0 +1,100 @@
+{
+  "test_results": {
+    "Random forest (new features)": {
+      "roc_auc": 0.7388,
+      "pr_auc": 0.3559,
+      "precision_top10": 0.4147,
+      "recall_top10": 0.4169,
+      "lift_top10": 4.13
+    },
+    "Logistic regression (new features)": {
+      "roc_auc": 0.7058,
+      "pr_auc": 0.2611,
+      "precision_top10": 0.3176,
+      "recall_top10": 0.3193,
+      "lift_top10": 3.16
+    },
+    "Gradient boosting (new features)": {
+      "roc_auc": 0.7453,
+      "pr_auc": 0.3314,
+      "precision_top10": 0.3753,
+      "recall_top10": 0.3773,
+      "lift_top10": 3.73
+    },
+    "Logistic regression (old 7 features)": {
+      "roc_auc": 0.6619,
+      "pr_auc": 0.1979,
+      "precision_top10": 0.2913,
+      "recall_top10": 0.2929,
+      "lift_top10": 2.9
+    },
+    "KNN k=101 (old 7 features)": {
+      "roc_auc": 0.646,
+      "pr_auc": 0.1823,
+      "precision_top10": 0.21,
+      "recall_top10": 0.2111,
+      "lift_top10": 2.09
+    },
+    "Random guessing": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.1005,
+      "precision_top10": 0.1005,
+      "recall_top10": 0.1,
+      "lift_top10": 1.0
+    }
+  },
+  "ablation": {
+    "A: original 7": {
+      "roc_auc": 0.723,
+      "pr_auc": 0.3419,
+      "precision_top10": 0.4068,
+      "recall_top10": 0.409,
+      "lift_top10": 4.05
+    },
+    "B: + new coin features": {
+      "roc_auc": 0.7404,
+      "pr_auc": 0.3686,
+      "precision_top10": 0.4173,
+      "recall_top10": 0.4195,
+      "lift_top10": 4.15
+    },
+    "C: + market features": {
+      "roc_auc": 0.7388,
+      "pr_auc": 0.3559,
+      "precision_top10": 0.4147,
+      "recall_top10": 0.4169,
+      "lift_top10": 4.13
+    }
+  },
+  "validation_choice": [
+    {
+      "family": "rf",
+      "params": "{'max_depth': None, 'min_samples_leaf': 50}",
+      "val_pr_auc": "0.6181",
+      "val_roc_auc": "0.8857"
+    },
+    {
+      "family": "lr",
+      "params": "{'C': 0.01}",
+      "val_pr_auc": "0.5937",
+      "val_roc_auc": "0.8686"
+    },
+    {
+      "family": "hgb",
+      "params": "{'learning_rate': 0.05, 'max_depth': 5, 'recency': False}",
+      "val_pr_auc": "0.5899",
+      "val_roc_auc": "0.8741"
+    }
+  ],
+  "months_beating_base_rate": 8,
+  "months_total": 8,
+  "split": {
+    "train_end": "2016-06-01",
+    "test_start": "2017-01-01",
+    "train_snapshots": 4469,
+    "test_snapshots": 3771,
+    "train_zombies": 1060,
+    "test_zombies": 379
+  },
+  "last_trained": "2026-11-27"
+}

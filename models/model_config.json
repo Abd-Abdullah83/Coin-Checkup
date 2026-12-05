@@ -1,0 +1,39 @@
+{
+  "features": [
+    "drawdown_from_ath",
+    "volume_to_mcap",
+    "volume_vs_peak",
+    "volume_trend_30d",
+    "volume_trend_90d",
+    "volatility_30d",
+    "coin_age_days"
+  ],
+  "clip_low": {
+    "drawdown_from_ath": 0.19531199380516287,
+    "volume_to_mcap": 6.94022469108366e-05,
+    "volume_vs_peak": 0.001377217318382475,
+    "volume_trend_30d": -2.695032175822104,
+    "volume_trend_90d": -2.7601581566478006,
+    "volatility_30d": 0.021056643662014225,
+    "coin_age_days": 184.0
+  },
+  "clip_high": {
+    "drawdown_from_ath": 0.9997736558199085,
+    "volume_to_mcap": 0.16829653558315105,
+    "volume_vs_peak": 1.0,
+    "volume_trend_30d": 3.5542536155696274,
+    "volume_trend_90d": 3.4625632980619923,
+    "volatility_30d": 1.0538927585559432,
+    "coin_age_days": 886.0
+  },
+  "knn_k": 101,
+  "knn_threshold": 0.29,
+  "lr_threshold": 0.5499999999999999,
+  "cluster_names": {
+    "1": "Sudden collapse",
+    "0": "Vanishing volume",
+    "2": "Slow bleed"
+  },
+  "zombie_rule": "monthly average volume <= 1% of own running peak for 3 consecutive months",
+  "horizon_months": 6
+}
